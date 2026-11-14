@@ -75,7 +75,7 @@
 					<count>30</count>
 				</li>
 
-                <li Class="ScenPart_StartingThing_Defined">
+               <!-- <li Class="ScenPart_StartingThing_Defined">
 					<def>StartingThing_Defined</def>
 					<thingDef>TFJ_Tool_Woodcutting_Handaxe</thingDef>
 					<stuff>Bronze</stuff>
@@ -104,7 +104,7 @@
 					<def>StartingThing_Defined</def>
 					<thingDef>TFJ_Tool_Broom</thingDef>
 					<stuff>Bamboo</stuff>
-				</li>
+				</li>-->
 
 				<!-- Starting research -->
 				<li Class="ScenPart_StartingResearch">
