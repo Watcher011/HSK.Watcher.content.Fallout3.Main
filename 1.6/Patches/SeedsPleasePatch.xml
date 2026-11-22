@@ -313,6 +313,46 @@
 								<Prickeye_seeds>3</Prickeye_seeds>
 							</products>
 						</RecipeDef>
+						
+						
+						<SeedsPlease.SeedDef ParentName="SeedBase">
+							<defName>Lichen_seeds</defName>
+							<label>Prickeye seeds</label>
+							<sources>
+								<li>Plant_Lichen</li>
+							</sources>
+							<graphicData>
+								<texPath>Things/Plant/Seed</texPath>
+								<drawSize>(1)</drawSize>
+							</graphicData>
+							 <statBases>
+                                <MarketValue>9</MarketValue>
+                             </statBases>
+						</SeedsPlease.SeedDef>
+				
+						<RecipeDef ParentName="ExtractSeed">
+							<defName>ExtractLichen</defName>
+							<label>Extraction of Lichen seeds</label>
+							<description>Extraction of Lichen seeds</description>
+							<ingredients>
+								<li>
+									<filter>
+										<thingDefs>
+											<li>Plastipod</li>
+										</thingDefs>
+									</filter>
+									<count>4</count>
+								</li>
+							</ingredients>
+							<fixedIngredientFilter>
+								<thingDefs>
+									<li>Plastipod</li>
+								</thingDefs>
+							</fixedIngredientFilter>
+							<products>
+								<Lichen_seeds>3</Lichen_seeds>
+							</products>
+						</RecipeDef>
 					</value>
 				</li>				
 			</operations>
