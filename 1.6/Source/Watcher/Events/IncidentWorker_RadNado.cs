@@ -5,8 +5,6 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 
-//Этот код добавляет в игру катастрофическое погодное явление - радиоактивный торнадо, который спавнит радиоактивных тараканов и создаёт зону токсичного заражения.
-
 namespace Watcher.FalloutRimworld.RadNado
 {
     [DefOf]
@@ -21,50 +19,50 @@ namespace Watcher.FalloutRimworld.RadNado
         }
     }
 
-    [StaticConstructorOnStartup]
-    public static class RadNadoMod
-    {
-        static RadNadoMod()
-        {
-            //Log.Message("[RadNado] Mod initialized");
-        }
-    }
-
-    // Кастомное игровое условие
     public class GameCondition_RadNado : GameCondition
     {
         private int tornadoSpawnDelay = 60;
         private Thing radTornado;
-        private int lastRoachSpawnTick = -9999;
+        private int nextRoachSpawnTick = -1;
         private int totalSpawnedRoaches = 0;
         private const int MAX_ROACHES = 20;
         private GameCondition toxicFallout;
-        private int lastRoachCheckTick = -9999;
+        private int nextRoachCheckTick = -1;
 
-        // Храним список наших тараканов для лучшего контроля
         private List<Pawn> spawnedRoaches = new List<Pawn>();
 
-        // Мягкий зелено-оранжевый цвет
-        private readonly Color softGreenOrange = new Color(0.7f, 0.8f, 0.4f);
         private readonly Color skyColor = new Color(0.8f, 0.9f, 0.6f);
         private readonly Color skyShadow = new Color(0.7f, 0.8f, 0.5f);
 
-        // Список для отслеживания радиоактивных торнадо
-        private static HashSet<Thing> radTornadoes = new HashSet<Thing>();
+        private static readonly HashSet<Thing> radTornadoes = new HashSet<Thing>();
 
-        public override string Label
-        {
-            get
-            {
-                return "RadNado.Condition.Label".Translate();
-            }
-        }
+        public override string Label => "RadNado.Condition.Label".Translate();
 
-        public override string TooltipString
+        public override string TooltipString => "RadNado.Condition.Description".Translate();
+
+        public override void ExposeData()
         {
-            get
+            base.ExposeData();
+            Scribe_Values.Look(ref tornadoSpawnDelay, "tornadoSpawnDelay", 60);
+            Scribe_References.Look(ref radTornado, "radTornado");
+            Scribe_Values.Look(ref nextRoachSpawnTick, "nextRoachSpawnTick", -1);
+            Scribe_Values.Look(ref totalSpawnedRoaches, "totalSpawnedRoaches", 0);
+            Scribe_References.Look(ref toxicFallout, "toxicFallout");
+            Scribe_Values.Look(ref nextRoachCheckTick, "nextRoachCheckTick", -1);
+            Scribe_Collections.Look(ref spawnedRoaches, "spawnedRoaches", LookMode.Reference);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                return "RadNado.Condition.Description".Translate();
+                if (spawnedRoaches == null)
+                {
+                    spawnedRoaches = new List<Pawn>();
+                }
+                spawnedRoaches.RemoveAll(p => p == null || p.Dead || p.Destroyed);
+
+                if (radTornado != null && !radTornado.Destroyed)
+                {
+                    radTornadoes.Add(radTornado);
+                }
             }
         }
 
@@ -72,13 +70,20 @@ namespace Watcher.FalloutRimworld.RadNado
         {
             base.Init();
             AddToxicFallout();
+            int currentTick = Find.TickManager.TicksGame;
+            nextRoachSpawnTick = currentTick + Rand.RangeInclusive(120, 240);
+            nextRoachCheckTick = currentTick + 60;
         }
 
         public override void GameConditionTick()
         {
             base.GameConditionTick();
 
-            // Спавним торнадо с задержкой
+            if (SingleMap == null)
+            {
+                return;
+            }
+
             if (tornadoSpawnDelay > 0)
             {
                 tornadoSpawnDelay--;
@@ -88,303 +93,122 @@ namespace Watcher.FalloutRimworld.RadNado
                 }
             }
 
-            // Если торнадо существует, обрабатываем его эффекты
-            if (radTornado != null && !radTornado.Destroyed)
+            if (radTornado != null)
             {
-                ProcessTornadoEffects();
-            }
-
-            // Проверяем тараканов каждые 30 тиков - чаще для лучшего контроля
-            int currentTick = Find.TickManager.TicksGame;
-            if (currentTick - lastRoachCheckTick > 30)
-            {
-                ForceRoachesToAttack();
-                lastRoachCheckTick = currentTick;
-            }
-        }
-
-        private void ForceRoachesToAttack()
-        {
-            if (SingleMap == null) return;
-
-            try
-            {
-                // Очищаем список от мертвых/уничтоженных тараканов
-                spawnedRoaches.RemoveAll(p => p == null || p.Dead || p.Destroyed);
-
-                // Проверяем наших тараканов
-                foreach (Pawn roach in spawnedRoaches)
+                if (radTornado.Destroyed || !radTornado.Spawned)
                 {
-                    if (roach == null || roach.Dead || roach.Downed || roach.Map == null) continue;
-
-                    // Сильно принудительно заставляем атаковать
-                    ForceSingleRoachToAttack(roach);
-                }
-
-                // Также проверяем других насекомых на карте на всякий случай
-                foreach (Pawn pawn in SingleMap.mapPawns.AllPawnsSpawned)
-                {
-                    if (pawn == null || pawn.Dead || pawn.Downed) continue;
-
-                    // Если это насекомое из фракции насекомых и не в нашем списке
-                    if (pawn.def != null && pawn.def.race != null && pawn.def.race.Insect &&
-                        pawn.Faction != null && pawn.Faction == Faction.OfInsects &&
-                        !spawnedRoaches.Contains(pawn))
-                    {
-                        ForceSingleRoachToAttack(pawn);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                //Log.Error($"[RadNado] Error forcing roaches to attack: {ex}");
-            }
-        }
-
-        private void ForceSingleRoachToAttack(Pawn roach)
-        {
-            try
-            {
-                // Всегда устанавливаем фракцию насекомых
-                if (roach.Faction != Faction.OfInsects)
-                {
-                    roach.SetFaction(Faction.OfInsects, null);
-                }
-
-                // Всегда устанавливаем ментальное состояние
-                if (roach.mindState != null && roach.MentalState == null)
-                {
-                    roach.mindState.mentalStateHandler.TryStartMentalState(
-                        MentalStateDefOf.ManhunterPermanent
-                    );
-                }
-
-                // КРИТИЧЕСКИ ВАЖНО: Отключаем CompDestroyer перед установкой задания
-                DisableOrOverrideDestroyerComp(roach);
-
-                // Всегда проверяем текущее задание
-                if (roach.CurJob == null || roach.CurJob.def != JobDefOf.AttackMelee)
-                {
-                    // Ищем ближайшую цель
-                    Pawn target = FindBestAttackTarget(roach);
-                    if (target != null)
-                    {
-                        // Полностью перехватываем управление - отменяем все текущие задания
-                        roach.jobs.StopAll();
-                        roach.jobs.ClearQueuedJobs();
-
-                        // Создаем новое задание атаки
-                        Job attackJob = JobMaker.MakeJob(JobDefOf.AttackMelee, target);
-                        attackJob.maxNumMeleeAttacks = 999;
-                        attackJob.expiryInterval = 150; // Уменьшаем интервал для более частых проверок
-                        attackJob.checkOverrideOnExpire = true;
-
-                        // Запускаем задание с максимальным приоритетом
-                        roach.jobs.StartJob(
-                            attackJob,
-                            JobCondition.InterruptForced,
-                            null,
-                            resumeCurJobAfterwards: false,
-                            cancelBusyStances: true,
-                            thinkTree: null,
-                            fromQueue: false,
-                            canReturnCurJobToPool: false
-                        );
-
-                        // Устанавливаем долг атаковать
-                        if (roach.mindState != null)
-                        {
-                            roach.mindState.duty = new PawnDuty(DutyDefOf.AssaultColony);
-                            roach.mindState.canFleeIndividual = false; // Запрещаем бегство
-                        }
-
-                        // Дополнительно: устанавливаем флаг, что мы контролируем этого таракана
-                        SetRoachControlledFlag(roach, true);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                //Log.Error($"[RadNado] Error forcing single roach to attack: {ex}");
-            }
-        }
-
-        private void DisableOrOverrideDestroyerComp(Pawn roach)
-        {
-            try
-            {
-                // Пытаемся найти и отключить CompDestroyer
-                var comps = roach.AllComps;
-                if (comps != null)
-                {
-                    foreach (var comp in comps)
-                    {
-                        if (comp != null)
-                        {
-                            string compTypeName = comp.GetType().Name;
-
-                            // Если это CompDestroyer или похожий комп
-                            if (compTypeName.Contains("Destroyer") || compTypeName.Contains("Watcher.Comps"))
-                            {
-                                //Log.Message($"[RadNado] Found interfering comp: {compTypeName}, attempting to disable");
-
-                                // Пытаемся отключить через рефлексию
-                                TryDisableCompThroughReflection(comp);
-                            }
-                        }
-                    }
-                }
-
-                // Отключаем режим покоя для насекомых
-                CompCanBeDormant dormantComp = roach.GetComp<CompCanBeDormant>();
-                if (dormantComp != null)
-                {
-                    dormantComp.WakeUp();
-                    // Пытаемся установить флаг, чтобы комп не засыпал
-                    TrySetDormantCompDisabled(dormantComp);
-                }
-
-                // Вместо отключения ThinkTree устанавливаем приоритетное мышление для атаки
-                if (roach.mindState != null)
-                {
-                    // Устанавливаем мышление манхантера
-                    roach.mindState.mentalStateHandler.TryStartMentalState(
-                        MentalStateDefOf.ManhunterPermanent,
-                        forceWake: true
-                    );
-                }
-
-            }
-            catch (Exception ex)
-            {
-                //Log.Error($"[RadNado] Error disabling/overriding comps: {ex}");
-            }
-        }
-
-        private void TryDisableCompThroughReflection(object comp)
-        {
-            try
-            {
-                Type compType = comp.GetType();
-
-                // Пытаемся найти и установить поле/свойство, отключающее комп
-                var props = compType.GetProperties(System.Reflection.BindingFlags.Instance |
-                                                  System.Reflection.BindingFlags.Public |
-                                                  System.Reflection.BindingFlags.NonPublic);
-
-                foreach (var prop in props)
-                {
-                    if (prop.Name.Contains("Active") || prop.Name.Contains("Enabled") ||
-                        prop.Name.Contains("Should") || prop.Name.Contains("Can"))
-                    {
-                        try
-                        {
-                            if (prop.CanWrite)
-                            {
-                                prop.SetValue(comp, false);
-                                Log.Message($"[RadNado] Set {prop.Name} to false");
-                            }
-                        }
-                        catch { }
-                    }
-                }
-
-                // Также проверяем поля
-                var fields = compType.GetFields(System.Reflection.BindingFlags.Instance |
-                                               System.Reflection.BindingFlags.Public |
-                                               System.Reflection.BindingFlags.NonPublic);
-
-                foreach (var field in fields)
-                {
-                    if (field.Name.Contains("active") || field.Name.Contains("enabled") ||
-                        field.Name.Contains("should") || field.Name.Contains("can"))
-                    {
-                        try
-                        {
-                            if (!field.IsInitOnly)
-                            {
-                                field.SetValue(comp, false);
-                                Log.Message($"[RadNado] Set field {field.Name} to false");
-                            }
-                        }
-                        catch { }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                //Log.Error($"[RadNado] Error in reflection: {ex}");
-            }
-        }
-
-        private void TrySetDormantCompDisabled(CompCanBeDormant comp)
-        {
-            try
-            {
-                // Пытаемся установить флаг, чтобы комп не мог заснуть
-                var type = comp.GetType();
-                var field = type.GetField("canBeDormant",
-                    System.Reflection.BindingFlags.Instance |
-                    System.Reflection.BindingFlags.Public |
-                    System.Reflection.BindingFlags.NonPublic);
-
-                if (field != null)
-                {
-                    field.SetValue(comp, false);
-                }
-            }
-            catch { }
-        }
-
-        private void SetRoachControlledFlag(Pawn roach, bool controlled)
-        {
-            try
-            {
-                // Используем хеддифф для маркировки контролируемых тараканов
-                if (controlled)
-                {
-                    HealthUtility.AdjustSeverity(roach, HediffDef.Named("RadNadoControlled"), 1f);
+                    radTornadoes.Remove(radTornado);
+                    radTornado = null;
                 }
                 else
                 {
-                    HealthUtility.AdjustSeverity(roach, HediffDef.Named("RadNadoControlled"), -1f);
+                    ProcessTornadoEffects();
                 }
             }
-            catch
+
+            int currentTick = Find.TickManager.TicksGame;
+            if (currentTick >= nextRoachCheckTick)
             {
-                // Если хеддифф не существует, пропускаем
-                // Создаем временный маркер через другой способ
-                if (controlled)
+                MaintainRoachAggression();
+                nextRoachCheckTick = currentTick + 120;
+            }
+        }
+
+        private void MaintainRoachAggression()
+        {
+            if (SingleMap == null)
+            {
+                return;
+            }
+
+            spawnedRoaches.RemoveAll(p => p == null || p.Dead || p.Destroyed);
+
+            for (int i = 0; i < spawnedRoaches.Count; i++)
+            {
+                Pawn roach = spawnedRoaches[i];
+                if (roach.Spawned && !roach.Downed)
                 {
-                    // Добавляем временный хеддифф
-                    HealthUtility.AdjustSeverity(roach, HediffDefOf.ToxicBuildup, 0.1f);
+                    EnsureRoachAggressive(roach);
+                }
+            }
+        }
+
+        private void EnsureRoachAggressive(Pawn roach)
+        {
+            if (roach.Faction != Faction.OfInsects)
+            {
+                roach.SetFaction(Faction.OfInsects);
+            }
+
+            CompCanBeDormant dormantComp = roach.GetComp<CompCanBeDormant>();
+            if (dormantComp != null && !dormantComp.Awake)
+            {
+                dormantComp.WakeUp();
+            }
+
+            if (roach.mindState != null)
+            {
+                roach.mindState.canFleeIndividual = false;
+
+                if (roach.mindState.duty == null || roach.mindState.duty.def != DutyDefOf.AssaultColony)
+                {
+                    roach.mindState.duty = new PawnDuty(DutyDefOf.AssaultColony);
+                }
+            }
+
+            if (roach.CurJobDef != JobDefOf.AttackMelee && roach.CurJobDef != JobDefOf.Goto)
+            {
+                Pawn target = FindBestAttackTarget(roach);
+                if (target != null)
+                {
+                    Job attackJob = JobMaker.MakeJob(JobDefOf.AttackMelee, target);
+                    attackJob.maxNumMeleeAttacks = 999;
+                    attackJob.expiryInterval = 240;
+                    attackJob.checkOverrideOnExpire = true;
+
+                    roach.jobs.StartJob(
+                        attackJob,
+                        JobCondition.InterruptForced,
+                        resumeCurJobAfterwards: false,
+                        cancelBusyStances: true
+                    );
                 }
             }
         }
 
         private Pawn FindBestAttackTarget(Pawn roach)
         {
-            if (roach.Map == null) return null;
+            if (roach.Map == null)
+            {
+                return null;
+            }
 
             Pawn bestTarget = null;
             float bestScore = float.MinValue;
 
-            foreach (Pawn pawn in roach.Map.mapPawns.FreeColonistsSpawned)
+            IReadOnlyList<Pawn> colonists = roach.Map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < colonists.Count; i++)
             {
-                if (pawn == null || pawn.Dead || pawn.Downed || !pawn.RaceProps.Humanlike) continue;
+                Pawn pawn = colonists[i];
+                if (pawn == null || pawn.Dead || pawn.Downed)
+                {
+                    continue;
+                }
 
-                // Проверяем доступность
-                if (!roach.CanReach(pawn, PathEndMode.Touch, Danger.Deadly)) continue;
-
-                // Считаем оценку (ближе = лучше)
                 float distance = pawn.Position.DistanceTo(roach.Position);
-                if (distance > 50f) continue; // Слишком далеко
+                if (distance > 55f)
+                {
+                    continue;
+                }
+
+                if (!roach.CanReach(pawn, PathEndMode.Touch, Danger.Deadly))
+                {
+                    continue;
+                }
 
                 float score = 100f / (distance + 1f);
-
-                // Дополнительные бонусы
-                if (pawn.IsFighting()) score += 20f; // Предпочитаем сражающихся
-                if (pawn.Drafted) score += 15f; // Предпочитаем драфтнутых
+                if (pawn.IsFighting()) score += 20f;
+                if (pawn.Drafted) score += 15f;
 
                 if (score > bestScore)
                 {
@@ -393,26 +217,41 @@ namespace Watcher.FalloutRimworld.RadNado
                 }
             }
 
-            // Если не нашли колонистов, ищем животных
-            if (bestTarget == null)
+            if (bestTarget != null)
             {
-                foreach (Pawn pawn in roach.Map.mapPawns.AllPawnsSpawned)
+                return bestTarget;
+            }
+
+            IReadOnlyList<Pawn> allPawns = roach.Map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < allPawns.Count; i++)
+            {
+                Pawn pawn = allPawns[i];
+                if (pawn == null || pawn.Dead || pawn.Downed || pawn.Faction == Faction.OfInsects)
                 {
-                    if (pawn == null || pawn.Dead || pawn.Downed || pawn.Faction == Faction.OfPlayer) continue;
-                    if (pawn.RaceProps.Animal && !pawn.RaceProps.IsMechanoid)
-                    {
-                        if (!roach.CanReach(pawn, PathEndMode.Touch, Danger.Deadly)) continue;
+                    continue;
+                }
 
-                        float distance = pawn.Position.DistanceTo(roach.Position);
-                        if (distance > 50f) continue;
+                if (pawn.RaceProps == null || !pawn.RaceProps.Animal || pawn.RaceProps.IsMechanoid)
+                {
+                    continue;
+                }
 
-                        float score = 80f / (distance + 1f);
-                        if (score > bestScore)
-                        {
-                            bestScore = score;
-                            bestTarget = pawn;
-                        }
-                    }
+                float distance = pawn.Position.DistanceTo(roach.Position);
+                if (distance > 55f)
+                {
+                    continue;
+                }
+
+                if (!roach.CanReach(pawn, PathEndMode.Touch, Danger.Deadly))
+                {
+                    continue;
+                }
+
+                float score = 80f / (distance + 1f);
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestTarget = pawn;
                 }
             }
 
@@ -421,31 +260,37 @@ namespace Watcher.FalloutRimworld.RadNado
 
         private void AddToxicFallout()
         {
-            if (SingleMap == null) return;
+            if (SingleMap == null)
+            {
+                return;
+            }
 
             GameConditionDef toxicDef = GameConditionDefOf.ToxicFallout;
             if (toxicDef != null && !SingleMap.gameConditionManager.ConditionIsActive(toxicDef))
             {
-                toxicFallout = GameConditionMaker.MakeCondition(toxicDef, this.Duration);
+                toxicFallout = GameConditionMaker.MakeCondition(toxicDef, Duration);
                 SingleMap.gameConditionManager.RegisterCondition(toxicFallout);
             }
         }
 
         private void SpawnRadTornado()
         {
-            if (SingleMap == null) return;
-
-            IntVec3 spawnPos;
-            if (TryFindEdgeSpawnPosition(SingleMap, out spawnPos))
+            if (SingleMap == null)
             {
-                ThingDef tornadoDef = DefDatabase<ThingDef>.GetNamed("Tornado");
+                return;
+            }
+
+            if (TryFindEdgeSpawnPosition(SingleMap, out IntVec3 spawnPos))
+            {
+                ThingDef tornadoDef = DefDatabase<ThingDef>.GetNamedSilentFail("Tornado");
                 if (tornadoDef != null)
                 {
                     radTornado = GenSpawn.Spawn(tornadoDef, spawnPos, SingleMap);
-                    radTornadoes.Add(radTornado);
-
-                    // Эффект при спавне торнадо
-                    FleckMaker.ThrowSmoke(spawnPos.ToVector3Shifted(), SingleMap, 2f);
+                    if (radTornado != null)
+                    {
+                        radTornadoes.Add(radTornado);
+                        FleckMaker.ThrowSmoke(spawnPos.ToVector3Shifted(), SingleMap, 2f);
+                    }
                 }
             }
         }
@@ -453,50 +298,43 @@ namespace Watcher.FalloutRimworld.RadNado
         private bool TryFindEdgeSpawnPosition(Map map, out IntVec3 result)
         {
             int edgeOffset = 5;
-            int mapSizeX = map.Size.x;
-            int mapSizeZ = map.Size.z;
-
             int minX = edgeOffset;
-            int maxX = mapSizeX - edgeOffset - 1;
+            int maxX = map.Size.x - edgeOffset - 1;
             int minZ = edgeOffset;
-            int maxZ = mapSizeZ - edgeOffset - 1;
+            int maxZ = map.Size.z - edgeOffset - 1;
 
-            Rot4 edgeSide = new Rot4(Rand.Range(0, 4));
+            if (maxX <= minX || maxZ <= minZ)
+            {
+                result = map.Center;
+                return result.InBounds(map);
+            }
 
             for (int i = 0; i < 30; i++)
             {
+                int side = Rand.Range(0, 4);
                 IntVec3 candidate;
 
-                switch (edgeSide.AsInt)
+                switch (side)
                 {
-                    case 0: // Север
-                        candidate = new IntVec3(Rand.Range(minX, maxX + 1), 0, maxZ);
+                    case 0:
+                        candidate = new IntVec3(Rand.RangeInclusive(minX, maxX), 0, maxZ);
                         break;
-                    case 1: // Восток
-                        candidate = new IntVec3(maxX, 0, Rand.Range(minZ, maxZ + 1));
+                    case 1:
+                        candidate = new IntVec3(maxX, 0, Rand.RangeInclusive(minZ, maxZ));
                         break;
-                    case 2: // Юг
-                        candidate = new IntVec3(Rand.Range(minX, maxX + 1), 0, minZ);
-                        break;
-                    case 3: // Запад
-                        candidate = new IntVec3(minX, 0, Rand.Range(minZ, maxZ + 1));
+                    case 2:
+                        candidate = new IntVec3(Rand.RangeInclusive(minX, maxX), 0, minZ);
                         break;
                     default:
-                        candidate = map.Center;
+                        candidate = new IntVec3(minX, 0, Rand.RangeInclusive(minZ, maxZ));
                         break;
                 }
 
-                if (candidate.InBounds(map) &&
-                    candidate.Standable(map) &&
-                    !candidate.Roofed(map) &&
-                    !candidate.Fogged(map) &&
-                    IsValidSpawnCell(candidate, map))
+                if (IsValidSpawnCell(candidate, map, requireUnfogged: true))
                 {
                     result = candidate;
                     return true;
                 }
-
-                edgeSide = new Rot4(Rand.Range(0, 4));
             }
 
             return TryFindFallbackSpawnPosition(map, out result);
@@ -504,22 +342,19 @@ namespace Watcher.FalloutRimworld.RadNado
 
         private bool TryFindFallbackSpawnPosition(Map map, out IntVec3 result)
         {
-            int mapSizeX = map.Size.x;
-            int mapSizeZ = map.Size.z;
-
-            IntVec3[] corners = new IntVec3[]
+            IntVec3[] corners =
             {
                 new IntVec3(2, 0, 2),
-                new IntVec3(2, 0, mapSizeZ - 3),
-                new IntVec3(mapSizeX - 3, 0, 2),
-                new IntVec3(mapSizeX - 3, 0, mapSizeZ - 3)
+                new IntVec3(2, 0, map.Size.z - 3),
+                new IntVec3(map.Size.x - 3, 0, 2),
+                new IntVec3(map.Size.x - 3, 0, map.Size.z - 3)
             };
 
-            foreach (IntVec3 corner in corners)
+            for (int i = 0; i < corners.Length; i++)
             {
-                if (corner.InBounds(map) && corner.Standable(map) && !corner.Roofed(map))
+                if (IsValidSpawnCell(corners[i], map, requireUnfogged: false))
                 {
-                    result = corner;
+                    result = corners[i];
                     return true;
                 }
             }
@@ -527,11 +362,7 @@ namespace Watcher.FalloutRimworld.RadNado
             for (int i = 0; i < 20; i++)
             {
                 IntVec3 candidate = GenerateRandomEdgePosition(map, 10);
-
-                if (candidate.InBounds(map) &&
-                    candidate.Standable(map) &&
-                    !candidate.Roofed(map) &&
-                    IsValidSpawnCell(candidate, map))
+                if (IsValidSpawnCell(candidate, map, requireUnfogged: false))
                 {
                     result = candidate;
                     return true;
@@ -546,37 +377,55 @@ namespace Watcher.FalloutRimworld.RadNado
         {
             int mapSizeX = map.Size.x;
             int mapSizeZ = map.Size.z;
-
             int side = Rand.Range(0, 4);
 
             switch (side)
             {
-                case 0: // Северная граница
-                    return new IntVec3(Rand.Range(0, mapSizeX), 0, Rand.Range(mapSizeZ - maxDistanceFromEdge, mapSizeZ));
-                case 1: // Восточная граница
-                    return new IntVec3(Rand.Range(mapSizeX - maxDistanceFromEdge, mapSizeX), 0, Rand.Range(0, mapSizeZ));
-                case 2: // Южная граница
-                    return new IntVec3(Rand.Range(0, mapSizeX), 0, Rand.Range(0, maxDistanceFromEdge));
-                case 3: // Западная граница
-                    return new IntVec3(Rand.Range(0, maxDistanceFromEdge), 0, Rand.Range(0, mapSizeZ));
+                case 0:
+                    return new IntVec3(Rand.Range(0, mapSizeX), 0, Rand.Range(Mathf.Max(0, mapSizeZ - maxDistanceFromEdge), mapSizeZ));
+                case 1:
+                    return new IntVec3(Rand.Range(Mathf.Max(0, mapSizeX - maxDistanceFromEdge), mapSizeX), 0, Rand.Range(0, mapSizeZ));
+                case 2:
+                    return new IntVec3(Rand.Range(0, mapSizeX), 0, Rand.Range(0, Mathf.Min(mapSizeZ, maxDistanceFromEdge)));
                 default:
-                    return map.Center;
+                    return new IntVec3(Rand.Range(0, Mathf.Min(mapSizeX, maxDistanceFromEdge)), 0, Rand.Range(0, mapSizeZ));
             }
         }
 
-        private bool IsValidSpawnCell(IntVec3 cell, Map map)
+        private bool IsValidSpawnCell(IntVec3 cell, Map map, bool requireUnfogged)
         {
-            if (cell.GetTerrain(map).affordances == null) return false;
+            if (!cell.InBounds(map) || !cell.Standable(map) || cell.Roofed(map))
+            {
+                return false;
+            }
+
+            if (requireUnfogged && cell.Fogged(map))
+            {
+                return false;
+            }
+
+            TerrainDef terrain = cell.GetTerrain(map);
+            if (terrain == null || terrain.affordances == null)
+            {
+                return false;
+            }
 
             Building edifice = cell.GetEdifice(map);
             if (edifice != null && edifice.def.passability == Traversability.Impassable)
+            {
                 return false;
+            }
 
             return true;
         }
 
         private void ProcessTornadoEffects()
         {
+            if (radTornado == null || !radTornado.Spawned)
+            {
+                return;
+            }
+
             int currentTick = Find.TickManager.TicksGame;
 
             if (currentTick % 60 == 0)
@@ -584,233 +433,206 @@ namespace Watcher.FalloutRimworld.RadNado
                 CreateGlowEffect();
             }
 
-            if (currentTick - lastRoachSpawnTick > Rand.RangeInclusive(200, 400) && totalSpawnedRoaches < MAX_ROACHES)
-            {
-                SpawnRadroaches();
-                lastRoachSpawnTick = currentTick;
-            }
-
-            if (currentTick % 30 == 0 && radTornado != null && !radTornado.Destroyed)
+            if (currentTick % 30 == 0)
             {
                 CreateAdditionalEffects();
+            }
+
+            if (currentTick >= nextRoachSpawnTick && totalSpawnedRoaches < MAX_ROACHES)
+            {
+                SpawnRadroaches();
+                nextRoachSpawnTick = currentTick + Rand.RangeInclusive(200, 400);
             }
         }
 
         private void CreateGlowEffect()
         {
-            if (radTornado == null || radTornado.Destroyed) return;
+            if (radTornado == null || !radTornado.Spawned)
+            {
+                return;
+            }
 
+            Map map = radTornado.Map;
             for (int i = 0; i < 3; i++)
             {
-                IntVec3 cell = radTornado.Position + new IntVec3(Rand.Range(-6, 7), 0, Rand.Range(-6, 7));
-                if (cell.InBounds(radTornado.Map) && cell.Standable(radTornado.Map))
+                IntVec3 cell = radTornado.Position + new IntVec3(Rand.RangeInclusive(-6, 6), 0, Rand.RangeInclusive(-6, 6));
+                if (cell.InBounds(map) && cell.Standable(map))
                 {
-                    FleckMaker.ThrowDustPuff(
-                        cell.ToVector3Shifted() + new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f)),
-                        radTornado.Map,
-                        1.2f
-                    );
+                    Vector3 offset = new Vector3(Rand.Range(-0.5f, 0.5f), 0f, Rand.Range(-0.5f, 0.5f));
+                    FleckMaker.ThrowDustPuff(cell.ToVector3Shifted() + offset, map, 1.2f);
                 }
             }
         }
 
         private void CreateAdditionalEffects()
         {
-            if (radTornado == null || radTornado.Destroyed) return;
+            if (radTornado == null || !radTornado.Spawned)
+            {
+                return;
+            }
 
+            Map map = radTornado.Map;
             for (int i = 0; i < 2; i++)
             {
-                IntVec3 cell = radTornado.Position + new IntVec3(Rand.Range(-4, 5), 0, Rand.Range(-4, 5));
-                if (cell.InBounds(radTornado.Map))
+                IntVec3 cell = radTornado.Position + new IntVec3(Rand.RangeInclusive(-4, 4), 0, Rand.RangeInclusive(-4, 4));
+                if (cell.InBounds(map))
                 {
-                    FleckMaker.ThrowDustPuff(cell.ToVector3Shifted(), radTornado.Map, 0.8f);
+                    FleckMaker.ThrowDustPuff(cell.ToVector3Shifted(), map, 0.8f);
                 }
             }
         }
 
         private void SpawnRadroaches()
         {
-            if (radTornado == null || radTornado.Destroyed) return;
-            if (totalSpawnedRoaches >= MAX_ROACHES) return;
+            if (radTornado == null || !radTornado.Spawned || totalSpawnedRoaches >= MAX_ROACHES)
+            {
+                return;
+            }
 
             PawnKindDef roachDef = GetRoachDef();
-            if (roachDef == null) return;
+            if (roachDef == null)
+            {
+                return;
+            }
 
-            int numRoaches = Rand.RangeInclusive(1, 3);
-            numRoaches = Mathf.Min(numRoaches, MAX_ROACHES - totalSpawnedRoaches);
+            int numRoaches = Mathf.Min(Rand.RangeInclusive(1, 3), MAX_ROACHES - totalSpawnedRoaches);
 
             for (int i = 0; i < numRoaches; i++)
             {
                 IntVec3 spawnCell = GetRoachSpawnCell();
-                if (spawnCell.IsValid && spawnCell.InBounds(radTornado.Map))
+                if (spawnCell.IsValid && TrySpawnRoach(roachDef, spawnCell))
                 {
-                    if (TrySpawnRoach(roachDef, spawnCell))
-                    {
-                        totalSpawnedRoaches++;
-                    }
+                    totalSpawnedRoaches++;
                 }
             }
         }
 
         private bool TrySpawnRoach(PawnKindDef roachDef, IntVec3 spawnCell)
         {
+            if (radTornado == null || !radTornado.Spawned)
+            {
+                return false;
+            }
+
             try
             {
-                // Создаем специального агрессивного таракана
                 PawnGenerationRequest request = new PawnGenerationRequest(
                     kind: roachDef,
                     faction: Faction.OfInsects,
                     context: PawnGenerationContext.NonPlayer,
-                    tile: -1,
+                    tile: radTornado.Map.Tile,
                     forceGenerateNewPawn: true,
                     developmentalStages: DevelopmentalStage.Adult,
-                    forceBaselinerChance: 0f,
                     allowAddictions: false,
                     fixedBiologicalAge: 1f,
-                    fixedChronologicalAge: 1f,
-                    fixedGender: Gender.Male,
-                    validatorPreGear: (Pawn p) => true,
-                    validatorPostGear: (Pawn p) => true
+                    fixedChronologicalAge: 1f
                 );
 
                 Pawn newRoach = PawnGenerator.GeneratePawn(request);
-                if (newRoach == null) return false;
+                if (newRoach == null)
+                {
+                    return false;
+                }
 
                 if (GenPlace.TryPlaceThing(newRoach, spawnCell, radTornado.Map, ThingPlaceMode.Near))
                 {
-                    // Добавляем в список наших тараканов
                     spawnedRoaches.Add(newRoach);
-
-                    // Устанавливаем агрессивные настройки
                     SetupAggressiveRoach(newRoach);
-
-                    //Log.Message($"[RadNado] Spawned aggressive roach at {spawnCell}");
                     return true;
                 }
-                else
-                {
-                    newRoach.Destroy();
-                    return false;
-                }
+
+                newRoach.Destroy();
+                return false;
             }
             catch (Exception ex)
             {
-                //Log.Error($"[RadNado] Error spawning roach: {ex}");
+                Log.Error($"[RadNado] Error spawning roach: {ex}");
                 return false;
             }
         }
 
         private void SetupAggressiveRoach(Pawn roach)
         {
-            try
+            if (roach.Faction != Faction.OfInsects)
             {
-                // 1. Устанавливаем фракцию
-                roach.SetFaction(Faction.OfInsects, null);
+                roach.SetFaction(Faction.OfInsects);
+            }
 
-                // 2. Устанавливаем ментальное состояние
-                if (roach.mindState != null)
-                {
-                    roach.mindState.mentalStateHandler.TryStartMentalState(
-                        MentalStateDefOf.ManhunterPermanent,
-                        forceWake: true
-                    );
-                }
+            CompCanBeDormant dormantComp = roach.GetComp<CompCanBeDormant>();
+            if (dormantComp != null)
+            {
+                dormantComp.WakeUp();
+            }
 
-                // 3. Отключаем все мешающие компы (ОЧЕНЬ ВАЖНО!)
-                DisableOrOverrideDestroyerComp(roach);
+            if (roach.mindState != null)
+            {
+                roach.mindState.duty = new PawnDuty(DutyDefOf.AssaultColony);
+                roach.mindState.canFleeIndividual = false;
+            }
 
-                // 4. Устанавливаем долг
-                if (roach.mindState != null)
-                {
-                    roach.mindState.duty = new PawnDuty(DutyDefOf.AssaultColony);
-                    roach.mindState.canFleeIndividual = false;
-                }
-
-                // 5. Немедленно атакуем
-                Pawn target = FindBestAttackTarget(roach);
-                if (target != null)
-                {
-                    // Отменяем все задания
-                    roach.jobs.StopAll();
-                    roach.jobs.ClearQueuedJobs();
-
-                    // Создаем задание атаки
-                    Job attackJob = JobMaker.MakeJob(JobDefOf.AttackMelee, target);
-                    attackJob.maxNumMeleeAttacks = 999;
-                    attackJob.expiryInterval = 150; // Частые проверки
-                    attackJob.checkOverrideOnExpire = true;
-
-                    // Запускаем задание с максимальным контролем
-                    roach.jobs.StartJob(
-                        attackJob,
-                        JobCondition.InterruptForced,
-                        null,
-                        resumeCurJobAfterwards: false,
-                        cancelBusyStances: true
-                    );
-                }
-
-                // 6. Добавляем токсичное отравление
+            HediffDef radControlled = DefDatabase<HediffDef>.GetNamedSilentFail("RadNadoControlled");
+            if (radControlled != null)
+            {
+                HealthUtility.AdjustSeverity(roach, radControlled, 1f);
+            }
+            else
+            {
                 HealthUtility.AdjustSeverity(roach, HediffDefOf.ToxicBuildup, 0.2f);
-
-                // 7. Эффект при спавне
-                FleckMaker.ThrowDustPuff(roach.Position.ToVector3Shifted(), radTornado.Map, 0.6f);
-
-                // 8. Маркируем как контролируемого
-                SetRoachControlledFlag(roach, true);
             }
-            catch (Exception ex)
+
+            if (radTornado != null && radTornado.Spawned)
             {
-                //Log.Error($"[RadNado] Error setting up aggressive roach: {ex}");
+                FleckMaker.ThrowDustPuff(roach.Position.ToVector3Shifted(), radTornado.Map, 0.6f);
             }
+
+            EnsureRoachAggressive(roach);
         }
 
         private PawnKindDef GetRoachDef()
         {
-            // Проверяем различные варианты
-            PawnKindDef def =DefDatabase<PawnKindDef>.GetNamedSilentFail("GlowingRadroach") ??
-                             DefDatabase<PawnKindDef>.GetNamedSilentFail("Megascarab") ??
-                             DefDatabase<PawnKindDef>.GetNamedSilentFail("Spelopede");
+            PawnKindDef def = DefDatabase<PawnKindDef>.GetNamedSilentFail("GlowingRadroach")
+                           ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("Radroach")
+                           ?? DefDatabase<PawnKindDef>.GetNamedSilentFail("Megascarab");
 
-            if (def == null)
+            if (def != null)
             {
-                // Ищем любого насекомого
-                foreach (PawnKindDef pawnKind in DefDatabase<PawnKindDef>.AllDefs)
+                return def;
+            }
+
+            List<PawnKindDef> allDefs = DefDatabase<PawnKindDef>.AllDefsListForReading;
+            for (int i = 0; i < allDefs.Count; i++)
+            {
+                PawnKindDef pawnKind = allDefs[i];
+                if (pawnKind.race?.race?.Insect == true)
                 {
-                    if (pawnKind.race != null && pawnKind.race.race != null &&
-                        pawnKind.race.race.Insect)
-                    {
-                        def = pawnKind;
-                        break;
-                    }
+                    return pawnKind;
                 }
             }
 
-            if (def == null)
-            {
-                def = PawnKindDefOf.Megascarab;
-            }
-
-            return def;
+            return PawnKindDefOf.Megascarab;
         }
 
         private IntVec3 GetRoachSpawnCell()
         {
-            if (radTornado == null) return IntVec3.Invalid;
+            if (radTornado == null || !radTornado.Spawned)
+            {
+                return IntVec3.Invalid;
+            }
 
+            Map map = radTornado.Map;
             for (int i = 0; i < 20; i++)
             {
                 IntVec3 candidate = radTornado.Position + new IntVec3(Rand.RangeInclusive(-8, 8), 0, Rand.RangeInclusive(-8, 8));
-                if (candidate.InBounds(radTornado.Map) &&
-                    candidate.Walkable(radTornado.Map) &&
-                    !candidate.Fogged(radTornado.Map) &&
-                    (candidate - radTornado.Position).LengthHorizontal >= 3)
+                if (candidate.InBounds(map) &&
+                    candidate.Walkable(map) &&
+                    !candidate.Fogged(map) &&
+                    (candidate - radTornado.Position).LengthHorizontal >= 3f)
                 {
                     return candidate;
                 }
             }
 
-            return radTornado.Position;
+            return radTornado.Position.Walkable(map) ? radTornado.Position : IntVec3.Invalid;
         }
 
         public override float SkyTargetLerpFactor(Map map)
@@ -827,58 +649,86 @@ namespace Watcher.FalloutRimworld.RadNado
         {
             base.End();
 
-            radTornadoes.RemoveWhere(t => t == radTornado);
-
-            // Снимаем контроль с тараканов
-            foreach (Pawn roach in spawnedRoaches)
+            if (radTornado != null)
             {
-                if (roach != null && !roach.Destroyed)
+                radTornadoes.Remove(radTornado);
+                if (!radTornado.Destroyed)
                 {
-                    SetRoachControlledFlag(roach, false);
+                    radTornado.Destroy();
+                }
+                radTornado = null;
+            }
+
+            HediffDef radControlled = DefDatabase<HediffDef>.GetNamedSilentFail("RadNadoControlled");
+            if (radControlled != null)
+            {
+                for (int i = 0; i < spawnedRoaches.Count; i++)
+                {
+                    Pawn roach = spawnedRoaches[i];
+                    if (roach != null && !roach.Dead && !roach.Destroyed && roach.health?.hediffSet != null)
+                    {
+                        Hediff existing = roach.health.hediffSet.GetFirstHediffOfDef(radControlled);
+                        if (existing != null)
+                        {
+                            roach.health.RemoveHediff(existing);
+                        }
+                    }
                 }
             }
+
             spawnedRoaches.Clear();
 
-            if (toxicFallout != null && SingleMap != null)
+            if (toxicFallout != null && !toxicFallout.Expired)
             {
                 toxicFallout.End();
+                toxicFallout = null;
             }
         }
 
         public static bool IsRadTornado(Thing tornado)
         {
-            return radTornadoes.Contains(tornado);
+            return tornado != null && radTornadoes.Contains(tornado);
         }
     }
 
-    // Кастомный инцидент
     public class IncidentWorker_RadNado : IncidentWorker
     {
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            Map map = (Map)parms.target;
-            if (map == null) return false;
+            Map map = parms.target as Map;
+            if (map == null || map.gameConditionManager == null)
+            {
+                return false;
+            }
 
-            if (HasBugArtBuilding(map)) return false;
+            if (RadNadoDefOf.RadNado == null || map.gameConditionManager.ConditionIsActive(RadNadoDefOf.RadNado))
+            {
+                return false;
+            }
 
-            return map.gameConditionManager != null;
+            return !HasBugArtBuilding(map);
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            Map map = (Map)parms.target;
-            if (map == null) return false;
-
-            if (HasBugArtBuilding(map))
+            Map map = parms.target as Map;
+            if (map == null || map.gameConditionManager == null)
             {
-                ShowBlockedMessage(map);
+                return false;
+            }
+
+            Thing bugArt = GetBugArtBuilding(map);
+            if (bugArt != null)
+            {
+                ShowBlockedMessage(map, bugArt);
                 return false;
             }
 
             GameConditionDef radNadoDef = RadNadoDefOf.RadNado;
-            if (radNadoDef == null) return false;
-
-            if (map.gameConditionManager.ConditionIsActive(radNadoDef)) return false;
+            if (radNadoDef == null || map.gameConditionManager.ConditionIsActive(radNadoDef))
+            {
+                return false;
+            }
 
             GameCondition radNado = GameConditionMaker.MakeCondition(radNadoDef, 22500);
             map.gameConditionManager.RegisterCondition(radNado);
@@ -889,23 +739,19 @@ namespace Watcher.FalloutRimworld.RadNado
 
         private void ShowTornadoMessage(Map map)
         {
-            string messageLabel = "RadNado.Incident.LetterLabel".Translate();
-            string messageText = "RadNado.Incident.LetterText".Translate();
-
             Find.LetterStack.ReceiveLetter(
-                messageLabel,
-                messageText,
+                "RadNado.Incident.LetterLabel".Translate(),
+                "RadNado.Incident.LetterText".Translate(),
                 LetterDefOf.ThreatBig,
                 new LookTargets(map.Center, map)
             );
         }
 
-        private void ShowBlockedMessage(Map map)
+        private void ShowBlockedMessage(Map map, Thing bugArt)
         {
             string messageLabel = "RadNado.Blocked.LetterLabel".Translate();
             string messageText = "RadNado.Blocked.LetterText".Translate();
 
-            Thing bugArt = GetBugArtBuilding(map);
             if (bugArt != null)
             {
                 messageText += "\n\n" + "RadNado.Blocked.StatueLocation".Translate(bugArt.Position.x, bugArt.Position.z);
@@ -915,32 +761,27 @@ namespace Watcher.FalloutRimworld.RadNado
                 messageLabel,
                 messageText,
                 LetterDefOf.PositiveEvent,
-                new LookTargets(map.Center, map)
+                new LookTargets(bugArt ?? (TargetInfo)new TargetInfo(map.Center, map))
             );
         }
 
         private bool HasBugArtBuilding(Map map)
         {
-            if (map == null) return false;
-
-            foreach (Thing thing in map.listerThings.AllThings)
-            {
-                if (thing.def != null && thing.def.defName == "BugArt")
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return GetBugArtBuilding(map) != null;
         }
 
         private Thing GetBugArtBuilding(Map map)
         {
-            if (map == null) return null;
-
-            foreach (Thing thing in map.listerThings.AllThings)
+            if (map == null)
             {
-                if (thing.def != null && thing.def.defName == "BugArt")
+                return null;
+            }
+
+            List<Thing> things = map.listerThings.AllThings;
+            for (int i = 0; i < things.Count; i++)
+            {
+                Thing thing = things[i];
+                if (thing?.def != null && thing.def.defName == "BugArt")
                 {
                     return thing;
                 }
