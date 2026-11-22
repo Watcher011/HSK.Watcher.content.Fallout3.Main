@@ -233,4 +233,108 @@
   <MakeRCor.jobString>Создает стабилизатор.</MakeRCor.jobString>
 
 
+  <!-- <RecipeDef>
+		<defName>MakeScrapMetal</defName>
+		<label>dismantle scrap metal</label>
+		<description>Searching through scrap metal can yield something useful.</description>
+		<workerClass>Watcher.Comps.RecipeWorker_RandomProduct</workerClass>
+		<jobString>Search</jobString>
+		<workSpeedStat>SmeltingSpeed</workSpeedStat>
+		<effectWorking>Smelt</effectWorking>
+		<soundWorking>Recipe_Smelt</soundWorking>
+		<researchPrerequisite>Machining</researchPrerequisite>
+		<workAmount>3600</workAmount>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<ingredients>
+		<li>
+        <filter>
+          <thingDefs>
+            <li>ChunkSlagSteel</li>
+            <li>ChunkMechanoidSlag</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+			 <li>ChunkSlagSteel</li>
+            <li>ChunkMechanoidSlag</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		  <modExtensions>
+            <li Class="Watcher.Comps.RandomProductExtension">
+			  <applyHediff>false</applyHediff>
+              <onlyHumanCrafters>true</onlyHumanCrafters>
+             <!{1}** <crafterHediff>ToxicBuildup</crafterHediff>
+              <crafterHediffSeverity>0.03</crafterHediffSeverity>**{1}>
+			    
+                <randomProducts>
+                    <!{1}** Предметы **{1}>
+                    <li>
+                        <thingDef>Rubber</thingDef>
+                        <count>5</count>
+                        <weight>10</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+					 <li>
+                        <thingDef>Plastic</thingDef>
+                        <count>5</count>
+                        <weight>10</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+                    <li>
+                        <thingDef>Wire</thingDef>
+                        <count>5</count>
+                        <weight>10</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+					 <li>
+                        <thingDef>ComponentIndustrial</thingDef>
+                        <count>5</count>
+                        <weight>10</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+					 <li>
+                        <thingDef>SyntheticFibers</thingDef>
+                        <count>5</count>
+                        <weight>1</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+					<li>
+                        <thingDef>CarbonAlloy</thingDef>
+                        <count>5</count>
+                        <weight>10</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+					<li>
+                        <thingDef>Kevlar</thingDef>
+                        <count>5</count>
+                        <weight>10</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+					<li>
+                        <thingDef>RobotParts</thingDef>
+                        <count>10</count>
+                        <weight>1</weight>
+                        <spawnAsPawn>false</spawnAsPawn>
+                    </li>
+					
+                </randomProducts>
+            </li>
+        </modExtensions>
+		<skillRequirements>
+			<Crafting>3</Crafting>
+		</skillRequirements>
+		<workSkill>Crafting</workSkill>
+		<workSkillLearnFactor>0.8</workSkillLearnFactor>
+	</RecipeDef> -->
+
+<Make_Plastipod.label>Изготовить пластик х20</Make_Plastipod.label>
+<Make_Plastipod.description>Создать пластик из Пластипода.</Make_Plastipod.description>
+<Make_Plastipod.jobString>Переработка пластика из Пластипода.</Make_Plastipod.jobString>
+
+
 </LanguageData>

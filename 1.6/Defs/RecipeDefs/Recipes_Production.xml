@@ -2241,6 +2241,37 @@ It looks like a heavy yellow flask containing a green isotope and a radiation sy
 		<workSkill>Crafting</workSkill>
 		<workSkillLearnFactor>0.8</workSkillLearnFactor>
 	</RecipeDef>-->
-	
-	
+<!--	
+<RecipeDef Class="UniversalFermenter.RecipeDef_UF">
+    <defName>Make_Plastipod</defName>
+    <label>make Plastic from Plastipod</label>
+    <description>Make a Plastic from Plastipod.</description>
+    <jobString>Refining Plastic from Plastipod.</jobString>
+    <effectWorking>Cremate</effectWorking>
+    <soundWorking>Recipe_Cremate</soundWorking>
+    <workAmount>2000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <processDays>0.5</processDays>
+    <recipeUsers>
+        <li>BiofuelRefinery</li>
+    </recipeUsers>
+    <ingredients>
+        <li>
+            <filter>
+                <thingDefs>
+                    <li>Plastipod</li>
+                </thingDefs>
+            </filter>
+            <count>100</count>
+        </li>
+    </ingredients>
+    <fixedIngredientFilter>
+        <thingDefs>
+            <li>Plastipod</li>
+        </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+        <Plastic>20</Plastic>
+    </products>
+</RecipeDef>-->
 </Defs>

@@ -382,5 +382,41 @@
 		<!-- RecipeDef_UF fields -->
 		<slotsRequired>5</slotsRequired>
 	</RecipeDef>
+	
+	
+
+
+<RecipeDef ParentName="GlitterpediaModExtBase" Class="UniversalFermenterSK.RecipeDef_UF">
+		<defName>Make_Plastipod</defName>
+	 <label>make Plastic from Plastipod</label>
+    <description>Make a Plastic from Plastipod.</description>
+		 <ingredients>
+        <li>
+            <filter>
+                <thingDefs>
+                    <li>Plastipod</li>
+                </thingDefs>
+            </filter>
+            <count>100</count>
+        </li>
+    </ingredients>
+    <fixedIngredientFilter>
+        <thingDefs>
+            <li>Plastipod</li>
+        </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+        <Plastic>20</Plastic>
+    </products>
+		<recipeUsers>
+			<li>BiofuelRefinery</li>
+		</recipeUsers>
+
+	<!-- RecipeDef_UF fields -->
+		<ruinedIfNoPowerOrNoFuelOrFlickedOffPerHour>5</ruinedIfNoPowerOrNoFuelOrFlickedOffPerHour>
+		<usesTemperature>false</usesTemperature>
+		<processDays>1.5</processDays>
+	</RecipeDef>
+
 
 </Defs>
