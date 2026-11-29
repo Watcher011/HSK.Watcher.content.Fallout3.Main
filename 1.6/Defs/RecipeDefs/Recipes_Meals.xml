@@ -576,7 +576,7 @@
 		</recipeUsers>
 	</RecipeDef>
 	
-	<!--
+	
 	 <RecipeDef>
     <defName>ExtractTheBrain</defName>
     <label>Extract the brain</label>
@@ -608,21 +608,13 @@
 				</filter>
 				<count>10</count>
 			</li>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>HemogenPack</li>
-					</thingDefs>
-				</filter>
-				<count>1</count>
-			</li>
 		</ingredients>
     <products>
       <Brain>1</Brain>
     </products>
     <workSkill>Cooking</workSkill>
     <displayPriority>100</displayPriority>
-  </RecipeDef>-->
+  </RecipeDef>
   
    <!--<RecipeDef>
     <defName>CookPlastipodBulk</defName>
