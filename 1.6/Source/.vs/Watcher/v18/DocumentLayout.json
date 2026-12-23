@@ -1,0 +1,368 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_deathclawtunnelevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_deathclawtunnelevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_bringersofdemocracy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_bringersofdemocracy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_armycall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_armycall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|d:\\steamlibrary\\steamapps\\common\\rimworld\\mods\\hsk.watcher.content.fallout3.main\\1.6\\source\\watcher\\events\\incidentworker_radnado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_radnado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\comps\\compproperties_teslanova.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\comps\\compproperties_teslanova.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\comps\\compproperties_animatedbuilding.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\comps\\compproperties_animatedbuilding.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\gamecomponents\\gamecomponent_corpseweartracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\gamecomponents\\gamecomponent_corpseweartracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\radiodefof.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\radiodefof.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_reactorcoredamage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_reactorcoredamage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_overfertilizedhydroponics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_overfertilizedhydroponics.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_monsterfromfishing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_monsterfromfishing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_creaturespawnnearlatrine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_creaturespawnnearlatrine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_watcherrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_watcherrain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\watcherdefof.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\watcherdefof.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_quarryanimalattack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_quarryanimalattack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_strangecall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_strangecall.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\events\\incidentworker_watcherpoopocalypse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\events\\incidentworker_watcherpoopocalypse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\hediffs\\hediff_explodeandspawnondeath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\hediffs\\hediff_explodeandspawnondeath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\hediffs\\hediffcomp_dutenspawn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\hediffs\\hediffcomp_dutenspawn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\buildings\\building_tgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\buildings\\building_tgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\watcher\\properties\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{795FDE98-92B4-49F1-9354-77F771A187D3}|Watcher\\Watcher.csproj|solutionrelative:watcher\\properties\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "RadioDefOf.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\RadioDefOf.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\RadioDefOf.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\RadioDefOf.cs",
+              "RelativeToolTip": "Watcher\\Events\\RadioDefOf.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAwwA4AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "HediffComp_DutenSpawn.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Hediffs\\HediffComp_DutenSpawn.cs",
+              "RelativeDocumentMoniker": "Watcher\\Hediffs\\HediffComp_DutenSpawn.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Hediffs\\HediffComp_DutenSpawn.cs",
+              "RelativeToolTip": "Watcher\\Hediffs\\HediffComp_DutenSpawn.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IncidentWorker_RadNado.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_RadNado.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_RadNado.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_RadNado.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_RadNado.cs",
+              "ViewState": "AgIAAPUCAAAAAAAAAAAcwBgDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.744Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IncidentWorker_ArmyCall.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_ArmyCall.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_ArmyCall.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_ArmyCall.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_ArmyCall.cs",
+              "ViewState": "AgIAAA8CAAAAAAAAAAAqwCACAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.938Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IncidentWorker_BringersofDemocracy.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_BringersofDemocracy.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_BringersofDemocracy.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_BringersofDemocracy.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_BringersofDemocracy.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAoAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.937Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IncidentWorker_DeathclawTunnelEvent.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_DeathclawTunnelEvent.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_DeathclawTunnelEvent.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_DeathclawTunnelEvent.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_DeathclawTunnelEvent.cs",
+              "ViewState": "AgIAAPUBAAAAAAAAAAAUwBcCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.934Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "WatcherDefOf.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\WatcherDefOf.cs",
+              "RelativeDocumentMoniker": "Watcher\\WatcherDefOf.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\WatcherDefOf.cs",
+              "RelativeToolTip": "Watcher\\WatcherDefOf.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.587Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GameComponent_CorpseWearTracker.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\GameComponents\\GameComponent_CorpseWearTracker.cs",
+              "RelativeDocumentMoniker": "Watcher\\GameComponents\\GameComponent_CorpseWearTracker.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\GameComponents\\GameComponent_CorpseWearTracker.cs",
+              "RelativeToolTip": "Watcher\\GameComponents\\GameComponent_CorpseWearTracker.cs",
+              "ViewState": "AgIAANoAAAAAAAAAAAAAACMBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CompProperties_TeslaNova.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Comps\\CompProperties_TeslaNova.cs",
+              "RelativeDocumentMoniker": "Watcher\\Comps\\CompProperties_TeslaNova.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Comps\\CompProperties_TeslaNova.cs",
+              "RelativeToolTip": "Watcher\\Comps\\CompProperties_TeslaNova.cs",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAcwMgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CompProperties_AnimatedBuilding.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Comps\\CompProperties_AnimatedBuilding.cs",
+              "RelativeDocumentMoniker": "Watcher\\Comps\\CompProperties_AnimatedBuilding.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Comps\\CompProperties_AnimatedBuilding.cs",
+              "RelativeToolTip": "Watcher\\Comps\\CompProperties_AnimatedBuilding.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.919Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IncidentWorker_OverfertilizedHydroponics.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_OverfertilizedHydroponics.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_OverfertilizedHydroponics.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_OverfertilizedHydroponics.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_OverfertilizedHydroponics.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IncidentWorker_MonsterFromFishing.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_MonsterFromFishing.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_MonsterFromFishing.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_MonsterFromFishing.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_MonsterFromFishing.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABpAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.923Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IncidentWorker_WatcherRain.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_WatcherRain.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_WatcherRain.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_WatcherRain.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_WatcherRain.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.924Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "IncidentWorker_WatcherPoopocalypse.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_WatcherPoopocalypse.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_WatcherPoopocalypse.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_WatcherPoopocalypse.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_WatcherPoopocalypse.cs",
+              "ViewState": "AgIAAOcBAAAAAAAAAADwv/cBAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IncidentWorker_ReactorCoreDamage.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_ReactorCoreDamage.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_ReactorCoreDamage.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_ReactorCoreDamage.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_ReactorCoreDamage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.928Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Hediff_ExplodeAndSpawnOnDeath.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Hediffs\\Hediff_ExplodeAndSpawnOnDeath.cs",
+              "RelativeDocumentMoniker": "Watcher\\Hediffs\\Hediff_ExplodeAndSpawnOnDeath.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Hediffs\\Hediff_ExplodeAndSpawnOnDeath.cs",
+              "RelativeToolTip": "Watcher\\Hediffs\\Hediff_ExplodeAndSpawnOnDeath.cs",
+              "ViewState": "AgIAAFcBAAAAAAAAAAAIwBEBAAB8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Building_TGenerator.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Buildings\\Building_TGenerator.cs",
+              "RelativeDocumentMoniker": "Watcher\\Buildings\\Building_TGenerator.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Buildings\\Building_TGenerator.cs",
+              "RelativeToolTip": "Watcher\\Buildings\\Building_TGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAO0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.932Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "IncidentWorker_QuarryAnimalAttack.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_QuarryAnimalAttack.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_QuarryAnimalAttack.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_QuarryAnimalAttack.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_QuarryAnimalAttack.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAACAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.935Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IncidentWorker_StrangeCall.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_StrangeCall.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_StrangeCall.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_StrangeCall.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_StrangeCall.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwAgAAACZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.935Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "IncidentWorker_CreatureSpawnNearLatrine.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_CreatureSpawnNearLatrine.cs",
+              "RelativeDocumentMoniker": "Watcher\\Events\\IncidentWorker_CreatureSpawnNearLatrine.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Events\\IncidentWorker_CreatureSpawnNearLatrine.cs",
+              "RelativeToolTip": "Watcher\\Events\\IncidentWorker_CreatureSpawnNearLatrine.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.936Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Properties\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "Watcher\\Properties\\AssemblyInfo.cs",
+              "ToolTip": "D:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\HSK.Watcher.content.Fallout3.Main\\1.6\\Source\\Watcher\\Properties\\AssemblyInfo.cs",
+              "RelativeToolTip": "Watcher\\Properties\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:03:55.939Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

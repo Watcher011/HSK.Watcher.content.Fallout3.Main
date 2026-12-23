@@ -1,7 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-
-<ThingDef Name="NukaColaBeverage" ParentName="MealBeverageIngredientless" Abstract="True">
+	<ThingDef Name="NukaColaBeverage" ParentName="MealBeverageIngredientless" Abstract="True">
 		<comps>
 			<li Class="CompProperties_Ingredients">
 				<splitTransferableFoodKind>true</splitTransferableFoodKind>
@@ -20,10 +19,7 @@
 			<MarketValue>9</MarketValue>
 			<Nutrition>0.15</Nutrition>
 		</statBases>
-		
 	</ThingDef>
-	
-
 	<ThingDef ParentName="NukaColaBeverage">
 		<defName>NukaCola</defName>
 		<label>Nuka-Cola</label>
@@ -31,9 +27,8 @@
 		<graphicData>
 			<texPath>Things/Item/Cola/NukaCola</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			 <drawSize>(0.4,0.4)</drawSize>
+			<drawSize>(0.4,0.4)</drawSize>
 		</graphicData>
-		
 		<ingestible>
 			<preferability>NeverForNutrition</preferability>
 			<joy>0.17</joy>
@@ -64,26 +59,23 @@
 					<hediffDef>RimatomicsRadiation</hediffDef>
 					<severity>0.04</severity>
 				</li>
-	<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
-                <thingDef>BottleCap</thingDef>
-                <count>1</count>
-                <spawnRadius>0.1</spawnRadius>
-                <message>Nuka-Cola cap dropped</message>
-            </li>
+				<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
+					<thingDef>BottleCap</thingDef>
+					<count>1</count>
+					<spawnRadius>0.1</spawnRadius>
+					<message>Nuka-Cola cap dropped</message>
+				</li>
 			</outcomeDoers>
 		</ingestible>
 	</ThingDef>
-
-
-
-    <ThingDef ParentName="NukaColaBeverage">
+	<ThingDef ParentName="NukaColaBeverage">
 		<defName>NukaColaQuantum</defName>
 		<label>Nuka-Cola Quantum</label>
 		<description>A refreshing, invigorating and slightly radioactive drink of the future! Nuka-Cola Quantum is not just a soda, it is a scientific breakthrough in every blue-blue drop! Thanks to the revolutionary Strontium-90 Delight™ technology, your body will glow with happiness even in the pitch darkness of post-war hell!.</description>
 		<graphicData>
 			<texPath>Things/Item/Cola/NukaColaQuantum</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			 <drawSize>(0.4,0.4)</drawSize>
+			<drawSize>(0.4,0.4)</drawSize>
 		</graphicData>
 		<ingestible>
 			<preferability>NeverForNutrition</preferability>
@@ -115,12 +107,12 @@
 					<hediffDef>RimatomicsRadiation</hediffDef>
 					<severity>0.04</severity>
 				</li>
-		<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
-                <thingDef>BottleCap</thingDef>
-                <count>1</count>
-                <spawnRadius>0.1</spawnRadius>
-                <message>Nuka-Cola cap dropped</message>
-            </li>
+				<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
+					<thingDef>BottleCap</thingDef>
+					<count>1</count>
+					<spawnRadius>0.1</spawnRadius>
+					<message>Nuka-Cola cap dropped</message>
+				</li>
 			</outcomeDoers>
 		</ingestible>
 		<comps>
@@ -130,16 +122,14 @@
 			</li>
 		</comps>
 	</ThingDef>
-	
-	
-    <ThingDef ParentName="NukaColaBeverage">
+	<ThingDef ParentName="NukaColaBeverage">
 		<defName>NukaColaVictoria</defName>
 		<label>Nuka-Cola Victoria</label>
 		<description>Taste the triumph with every sip of this limited edition Nuka-Cola, released in honor of our great and completely bloodless annexation of Canada! Now with an even more patriotic aftertaste of freedom and subtle notes of Canadian tears.</description>
 		<graphicData>
 			<texPath>Things/Item/Cola/NukaColaVictoria</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			 <drawSize>(0.4,0.4)</drawSize>
+			<drawSize>(0.4,0.4)</drawSize>
 		</graphicData>
 		<ingestible>
 			<preferability>NeverForNutrition</preferability>
@@ -167,18 +157,15 @@
 					<offset>0.3</offset>
 					<toleranceChemical>Caffeine</toleranceChemical>
 				</li>
-		<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
-                <thingDef>BottleCap</thingDef>
-                <count>1</count>
-                <spawnRadius>0.1</spawnRadius>
-                <message>Nuka-Cola cap dropped</message>
-            </li>
+				<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
+					<thingDef>BottleCap</thingDef>
+					<count>1</count>
+					<spawnRadius>0.1</spawnRadius>
+					<message>Nuka-Cola cap dropped</message>
+				</li>
 			</outcomeDoers>
 		</ingestible>
-		
 	</ThingDef>
-	
-	
 	<ThingDef ParentName="NukaColaBeverage">
 		<defName>NukaColaGrapes</defName>
 		<label>Nuka-Cola Grapes</label>
@@ -186,7 +173,7 @@
 		<graphicData>
 			<texPath>Things/Item/Cola/NukaColaGrapes</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			 <drawSize>(0.4,0.4)</drawSize>
+			<drawSize>(0.4,0.4)</drawSize>
 		</graphicData>
 		<ingestible>
 			<preferability>NeverForNutrition</preferability>
@@ -214,18 +201,15 @@
 					<offset>0.1</offset>
 					<toleranceChemical>Caffeine</toleranceChemical>
 				</li>
-		<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
-                <thingDef>BottleCap</thingDef>
-                <count>1</count>
-                <spawnRadius>0.1</spawnRadius>
-                <message>Nuka-Cola cap dropped</message>
-            </li>
+				<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
+					<thingDef>BottleCap</thingDef>
+					<count>1</count>
+					<spawnRadius>0.1</spawnRadius>
+					<message>Nuka-Cola cap dropped</message>
+				</li>
 			</outcomeDoers>
 		</ingestible>
-		
 	</ThingDef>
-	
-	
 	<ThingDef ParentName="NukaColaBeverage">
 		<defName>NukaColaOnslaught</defName>
 		<label>Nuka-Cola Onslaught</label>
@@ -233,7 +217,7 @@
 		<graphicData>
 			<texPath>Things/Item/Cola/NukaColaOnslaught</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			 <drawSize>(0.4,0.4)</drawSize>
+			<drawSize>(0.4,0.4)</drawSize>
 		</graphicData>
 		<ingestible>
 			<preferability>NeverForNutrition</preferability>
@@ -265,12 +249,12 @@
 					<hediffDef>RimatomicsRadiation</hediffDef>
 					<severity>0.04</severity>
 				</li>
-		<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
-                <thingDef>BottleCap</thingDef>
-                <count>1</count>
-                <spawnRadius>0.1</spawnRadius>
-                <message>Nuka-Cola cap dropped</message>
-            </li>
+				<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
+					<thingDef>BottleCap</thingDef>
+					<count>1</count>
+					<spawnRadius>0.1</spawnRadius>
+					<message>Nuka-Cola cap dropped</message>
+				</li>
 			</outcomeDoers>
 		</ingestible>
 		<comps>
@@ -280,7 +264,6 @@
 			</li>
 		</comps>
 	</ThingDef>
-	
 	<ThingDef ParentName="NukaColaBeverage">
 		<defName>NukaColaDark</defName>
 		<label>Nuka-Cola Dark</label>
@@ -288,21 +271,21 @@
 		<graphicData>
 			<texPath>Things/Item/Cola/NukaColaDark</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			 <drawSize>(0.4,0.4)</drawSize>
+			<drawSize>(0.4,0.4)</drawSize>
 		</graphicData>
 		<descriptionHyperlinks>
-        <HediffDef>AlcoholHigh</HediffDef>
-        <HediffDef>AlcoholTolerance</HediffDef>
-        <HediffDef>Hangover</HediffDef>
-        <HediffDef>AlcoholAddiction</HediffDef>
-        <HediffDef>Cirrhosis</HediffDef>
-        <HediffDef>ChemicalDamageModerate</HediffDef>
-       </descriptionHyperlinks>
+			<HediffDef>AlcoholHigh</HediffDef>
+			<HediffDef>AlcoholTolerance</HediffDef>
+			<HediffDef>Hangover</HediffDef>
+			<HediffDef>AlcoholAddiction</HediffDef>
+			<HediffDef>Cirrhosis</HediffDef>
+			<HediffDef>ChemicalDamageModerate</HediffDef>
+		</descriptionHyperlinks>
 		<ingestible>
 			<preferability>NeverForNutrition</preferability>
 			<joy>1.0</joy>
 			<nurseable>true</nurseable>
-			 <joyKind>Chemical</joyKind>
+			<joyKind>Chemical</joyKind>
 			<drugCategory>Social</drugCategory>
 			<ingestSound>Ingest_Drink</ingestSound>
 			<ingestHoldOffsetStanding>
@@ -314,43 +297,41 @@
 			<ingestReportString>Drinking {0}.</ingestReportString>
 			<tasteThought>HadColaDark</tasteThought>
 			<chairSearchRadius>25</chairSearchRadius>
-	    <outcomeDoers>
-	    <li Class="IngestionOutcomeDoer_GiveHediff">
-              <hediffDef>AlcoholHigh</hediffDef>
-              <severity>0.15</severity>
-              <toleranceChemical>Alcohol</toleranceChemical>
-        </li>
-        <li Class="IngestionOutcomeDoer_GiveHediff">
-               <hediffDef>AlcoholTolerance</hediffDef>
-               <toleranceChemical>Alcohol</toleranceChemical>
-               <severity>0.016</severity>
-               <divideByBodySize>true</divideByBodySize>
-               <multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
-        </li>
-		<li Class="IngestionOutcomeDoer_OffsetNeed">
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>AlcoholHigh</hediffDef>
+					<severity>0.15</severity>
+					<toleranceChemical>Alcohol</toleranceChemical>
+				</li>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>AlcoholTolerance</hediffDef>
+					<toleranceChemical>Alcohol</toleranceChemical>
+					<severity>0.016</severity>
+					<divideByBodySize>true</divideByBodySize>
+					<multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
+				</li>
+				<li Class="IngestionOutcomeDoer_OffsetNeed">
 					<need>Rest</need>
 					<offset>0.1</offset>
 					<toleranceChemical>Caffeine</toleranceChemical>
-		</li>
-		<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
-                <thingDef>BottleCap</thingDef>
-                <count>1</count>
-                <spawnRadius>0.1</spawnRadius>
-                <message>Nuka-Cola cap dropped</message>
-            </li>
-	    </outcomeDoers>
+				</li>
+				<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
+					<thingDef>BottleCap</thingDef>
+					<count>1</count>
+					<spawnRadius>0.1</spawnRadius>
+					<message>Nuka-Cola cap dropped</message>
+				</li>
+			</outcomeDoers>
 		</ingestible>
 		<comps>
-      <li Class="CompProperties_Drug">
-        <chemical>Alcohol</chemical>
-        <addictiveness>0.010</addictiveness>
-        <minToleranceToAddict>0.25</minToleranceToAddict>
-        <existingAddictionSeverityOffset>0.20</existingAddictionSeverityOffset>
-        <needLevelOffset>0.9</needLevelOffset>
-        <listOrder>10</listOrder>
-      </li>
-    </comps>
+			<li Class="CompProperties_Drug">
+				<chemical>Alcohol</chemical>
+				<addictiveness>0.010</addictiveness>
+				<minToleranceToAddict>0.25</minToleranceToAddict>
+				<existingAddictionSeverityOffset>0.20</existingAddictionSeverityOffset>
+				<needLevelOffset>0.9</needLevelOffset>
+				<listOrder>10</listOrder>
+			</li>
+		</comps>
 	</ThingDef>
-	
-	
 </Defs>

@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+<!-- Гарантируем наличие узла <outcomeDoers> внутри <ingestible> у выбранных консервов -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="ExtraCannedFood" or defName="BasicCannedFood" or defName="MetalCannedMeat_prime" or defName="MetalCannedMeat_raw"]/ingestible/outcomeDoers</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="ExtraCannedFood" or defName="BasicCannedFood" or defName="MetalCannedMeat_prime" or defName="MetalCannedMeat_raw"]/ingestible</xpath>
+			<value>
+				<outcomeDoers />
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Добавляем спавн MetalCan в <outcomeDoers> -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="ExtraCannedFood" or defName="BasicCannedFood" or defName="MetalCannedMeat_prime" or defName="MetalCannedMeat_raw"]/ingestible/outcomeDoers</xpath>
+		<value>
+			<li Class="Watcher.Comps.IngestionOutcomeDoer_SpawnItem">
+				<thingDef>MetalCan</thingDef>
+				<count>1</count>
+				<spawnRadius>0.1</spawnRadius>
+				<message>Metal Can dropped</message>
+			</li>
+		</value>
+	</Operation>
+</Patch>
